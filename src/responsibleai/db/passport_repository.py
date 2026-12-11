@@ -119,7 +119,7 @@ class PassportRepository:
     async def list_recent(self, limit: int = 50, offset: int = 0) -> list[dict[str, Any]]:
         """All passports (certified and self-assessed), newest first —
         powers `GET /api/trust-index/registry`, the public directory
-        GAME_CHANGER_BUILD_PLAN.md Phase A calls for. Unlike
+        the integration design notes calls for. Unlike
         `list_certified()`, this is not a trust signal by itself; the
         registry page must show `certified` per row so a reader can tell
         self-reported from independently reviewed."""

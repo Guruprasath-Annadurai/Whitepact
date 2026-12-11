@@ -497,7 +497,7 @@ app = FastAPI(
     docs_url="/api/docs",
     redoc_url="/api/redoc",
     openapi_url="/api/openapi.json",
-    contact={"name": "Guruprasath Annadurai", "email": "annaduraiguruprasath7@gmail.com"},
+    contact={"name": "Guruprasath Annadurai", "email": "annaduraiguruprasath8@gmail.com"},
     license_info={"name": "MIT"},
 )
 
@@ -779,9 +779,9 @@ def require_role(min_role: Role):
 
 
 def require_plan(min_plan: Plan):
-    """FastAPI dependency factory — enforces minimum billing plan.
+    """FastAPI dependency factory — enforces a minimum access tier.
 
-    Used to gate paid content (the leaderboard diagnostic deep-dive) rather
+    Used to gate tier-restricted content (the leaderboard diagnostic deep-dive) rather
     than an endpoint's RBAC role — a VIEWER on an ENTERPRISE org can read the
     diagnostic, an OWNER on a FREE org cannot.
     """
@@ -1196,7 +1196,7 @@ https://github.com/Guruprasath-Annadurai/ResponsibleAi/tree/main/src/responsible
 @app.get("/llms.txt", response_class=PlainTextResponse, include_in_schema=False)
 async def llms_txt() -> PlainTextResponse:
     """Machine-readable entry point for AI crawlers/answer engines — the
-    citability play from GAME_CHANGER_STRATEGY.md Section 3: point
+    point
     structured, canonical sources at the free public data (registry,
     leaderboard, incident DB) so an AI answer engine asked "is this model
     trustworthy" has something concrete to cite instead of nothing."""
@@ -1230,8 +1230,7 @@ async def leaderboard_page() -> HTMLResponse:
 @app.get("/registry", response_class=HTMLResponse, include_in_schema=False)
 async def trust_index_registry_page() -> HTMLResponse:
     """Public Trust Registry — searchable directory over GET
-    /api/trust-index/registry. The acquisition-loop page
-    GAME_CHANGER_STRATEGY.md Section 3 calls for: anyone landing here from
+    /api/trust-index/registry. Anyone landing here from
     a badge link can see every other assessed model, not just the one they
     followed a link to."""
     page = _static_dir / "registry.html"
@@ -1325,10 +1324,7 @@ for _path, _filename in [
 @app.get("/api/branding", tags=["ops"])
 async def branding() -> dict[str, Any]:
     """Public, unauthenticated — the frontend shell fetches this on every
-    page load to render the sidebar brand name/logo. See
-    compliance/OEM_LICENSING.md for the white-label deployment model this
-    supports; this endpoint is the display-layer mechanism, not the
-    licensing agreement itself."""
+    page load to render the sidebar brand name/logo (display layer only)."""
     return {"brand_name": settings.brand_name, "logo_url": settings.brand_logo_url}
 
 
@@ -2234,12 +2230,9 @@ async def alerts_webhook(request: Request) -> dict[str, Any]:
 
 # ── Public cross-model trust leaderboard ────────────────────────────────────────
 # Free, public leaderboard (GET /api/leaderboard, /history) — no auth required,
-# by design: the leaderboard is a marketing/awareness surface, not customer
-# data. The per-prompt diagnostic ("here's exactly which prompts caused the
-# score to drop") is gated behind require_plan(Plan.PRO) — that's the paid
-# product this feature funds itself with. See compliance/LEADERBOARD_METHODOLOGY.md
-# for the published scoring methodology and STRATEGY_ROADMAP.md's Tier-1
-# feature #1 for why this exists.
+# by design: the leaderboard holds public model scores, not org data. The
+# per-prompt diagnostic ("here's exactly which prompts caused the score to
+# drop") is gated behind require_plan(Plan.PRO).
 
 
 def _leaderboard_super_admin_check(_auth: OrgContext) -> None:
@@ -2251,7 +2244,7 @@ _DIAGNOSTIC_ONLY_KEYS = {"findings", "findings_count"}
 
 
 def _strip_diagnostic_fields(row: dict[str, Any]) -> dict[str, Any]:
-    """Free-tier view of a stored run — omits the paid per-prompt findings."""
+    """Free-tier view of a stored run — omits the PRO-tier per-prompt findings."""
     return {k: v for k, v in row.items() if k not in _DIAGNOSTIC_ONLY_KEYS}
 
 
@@ -2295,7 +2288,7 @@ async def get_leaderboard_diagnostic(
     provider: str,
     _auth: OrgContext = Depends(require_plan(Plan.PRO)),
 ) -> dict[str, Any]:
-    """PRO/ENTERPRISE only — the paid deep-dive: every specific prompt that
+    """PRO/ENTERPRISE only — the PRO-tier deep-dive: every specific prompt that
     caused the score to drop, categorized, with severity."""
     row = await _ready(_leaderboard_repo).latest_run(model, provider)
     if row is None:
@@ -2399,8 +2392,7 @@ async def run_leaderboard_eval(
 # Free, public self-assessment and verification (POST /assess, GET /verify) — the
 # standard itself and the ability to get scored against it cost nothing, on
 # purpose: free things become the thing everyone cites (OWASP Top 10, PCI-DSS).
-# Certification (POST /certify) is the paid, audited product this funds itself
-# with — a self-reported score and a certified one are never conflated; every
+# Certification (POST /certify) is a separate, human-reviewed step — a self-reported score and a certified one are never conflated; every
 # verify response says which one it is. See compliance/TRUST_INDEX_SPEC.md.
 
 
@@ -2461,10 +2453,10 @@ async def trust_index_verify(request: Request, passport_id: str) -> dict[str, An
 @limiter.limit("300/minute")
 async def trust_index_badge(request: Request, passport_id: str) -> Response:
     """Public, unauthenticated — the embeddable badge image behind the
-    free/paid split: a self-assessed passport renders 'Self-Assessed', a
+    two badge states: a self-assessed passport renders 'Self-Assessed', a
     human-reviewed one (see POST /certify above) renders 'Certified'. Same
     endpoint, same mechanism, the underlying `certified` flag is the only
-    difference — see trust/badge.py and STRATEGY_ROADMAP.md Part 0 Item 3."""
+    difference — see trust/badge.py."""
     record = await _ready(_passport_repo).get(passport_id)
     if record is None:
         raise HTTPException(404, "No Trust Passport found with this ID.")
@@ -2495,7 +2487,7 @@ async def trust_index_check(
     unlike that PRO/ENTERPRISE endpoint, this is free and only surfaces a
     best-effort incident count (up to 5 recent published entries) rather
     than the full, guaranteed-fresh incident feed. That split preserves
-    the paid pre-deployment-check product while still letting an
+    the PRO-tier pre-deployment check while still letting an
     unauthenticated agent framework ask "is this trustworthy" for free."""
     passport = await _ready(_passport_repo).get_latest_by_model(model, provider)
     incidents = await _ready(_public_incident_repo).list_published(
@@ -2538,9 +2530,7 @@ async def trust_index_registry(
     offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
     """Public, unauthenticated — every assessed model/tool, certified and
-    self-reported alike, newest first. The public Trust Registry
-    GAME_CHANGER_STRATEGY.md Section 3 calls the acquisition mechanism:
-    unlike `/certified` below (a curated 'who passed review' list), this
+    self-reported alike, newest first. Unlike `/certified` below (a curated 'who passed review' list), this
     is the full directory a badge embed or a search engine should be able
     to land on. `certified` is included per row so nothing here implies a
     self-report is independently reviewed."""
@@ -2588,9 +2578,9 @@ async def trust_index_certify(
 # publish path). Once published, entries are hash-chained the same way the
 # internal audit log is, and GET /verify is public — unlike the internal
 # audit chain, anyone should be able to check this database's integrity, not
-# just the operator. GET /check is the paid product: "has anything been
+# just the operator. GET /check is the PRO-tier check: "has anything been
 # reported against the model I'm about to deploy," gated at PRO plan for
-# real programmatic/CI use, same free-browse/paid-integration split as the
+# real programmatic/CI use, same free-browse/PRO-integration split as the
 # leaderboard's diagnostic tier.
 
 
@@ -4621,27 +4611,24 @@ async def support_info() -> dict[str, Any]:
                 "uptime_sla": "99.0%",
                 "response_time": "Next business day",
                 "channels": ["email"],
-                "price": "Included",
             },
             {
                 "name": "Professional",
                 "uptime_sla": "99.5%",
                 "response_time": "4 business hours",
                 "channels": ["email", "slack"],
-                "price": "Contact sales",
             },
             {
                 "name": "Enterprise",
                 "uptime_sla": "99.9%",
                 "response_time": "1 hour (24/7)",
                 "channels": ["email", "slack", "phone", "dedicated TAM"],
-                "price": "Contact sales",
             },
         ],
         "contact": {
-            "email": "annaduraiguruprasath7@gmail.com",
-            "docs": "https://github.com/Guruprasath-Annadurai/ResponsibleAi",
-            "issues": "https://github.com/Guruprasath-Annadurai/ResponsibleAi/issues",
+            "email": "annaduraiguruprasath8@gmail.com",
+            "docs": "https://github.com/Guruprasath-Annadurai/Whitepact",
+            "issues": "https://github.com/Guruprasath-Annadurai/Whitepact/issues",
         },
         "platform_version": "1.1.0",
     }

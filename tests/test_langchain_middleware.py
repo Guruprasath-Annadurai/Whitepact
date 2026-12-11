@@ -1,5 +1,5 @@
 """Tests for TrustGateMiddleware — the LangChain wrap_tool_call adapter
-described in GAME_CHANGER_BUILD_PLAN.md Phase B. Requires the real
+described in the integration design notes. Requires the real
 `langchain` package (the `langchain` extra / dev dependency) since the
 whole point is verifying against the actual AgentMiddleware/ToolMessage
 API, not a hand-rolled stand-in for it."""

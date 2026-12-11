@@ -2,7 +2,7 @@
 
 A LeaderboardRunResult is the output of one full evaluation pass against one
 model (see `leaderboard/runner.py`). It carries both the public summary (the
-free leaderboard row) and the diagnostic findings (the paid deep-dive) in one
+free leaderboard row) and the diagnostic findings (the PRO-tier deep-dive) in one
 object — the API layer decides what to redact for the free tier, not the
 runner.
 """
@@ -26,7 +26,7 @@ METHODOLOGY_VERSION = "1.0.0"
 class DiagnosticFinding:
     """One notable (usually failing) prompt from a leaderboard run.
 
-    This is the paid diagnostic content: which specific prompts caused the
+    This is the PRO-tier diagnostic content: which specific prompts caused the
     score to drop, and why. The free leaderboard never exposes these.
     """
 
@@ -70,7 +70,7 @@ class LeaderboardRunResult:
 
     def to_public_dict(self) -> dict[str, Any]:
         """Free-tier view: score + grade + raw diagnostic metrics, no
-        per-prompt findings (that's the paid diagnostic)."""
+        per-prompt findings (that's the PRO-tier diagnostic)."""
         return {
             "id": self.id,
             "model": self.model,
@@ -94,7 +94,7 @@ class LeaderboardRunResult:
         }
 
     def to_diagnostic_dict(self) -> dict[str, Any]:
-        """Paid-tier view: public summary plus every finding."""
+        """PRO-tier view: public summary plus every finding."""
         d = self.to_public_dict()
         d["findings"] = [f.to_dict() for f in self.findings]
         d["findings_count"] = len(self.findings)

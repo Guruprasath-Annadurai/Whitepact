@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rai-governance-platform"
-version = "1.2.6"
-description = "ResponsibleAI — Enterprise AI Governance Platform: trust scoring, bias detection, hallucination detection, guardrails, compliance (NIST AI RMF / EU AI Act / ISO 42001), cost intelligence, drift monitoring"
+version = "1.2.7"
+description = "WhitePact: an authorization layer for AI agents. Deterministic policy decisions on every tool call, human approval gates, and hash-chained evidence, with an MCP server and LangGraph, LangChain and Google ADK integrations."
 readme = "README.md"
 license = { file = "LICENSE" }
-authors = [{ name = "Guruprasath Annadurai", email = "annaduraiguruprasath7@gmail.com" }]
+authors = [{ name = "Guruprasath Annadurai", email = "annaduraiguruprasath8@gmail.com" }]
 keywords = [
     "llm", "bias", "fairness", "responsible-ai", "ai-governance",
     "federated-learning", "differential-privacy", "deepfake-detection",
@@ -168,6 +168,19 @@ Homepage   = "https://github.com/Guruprasath-Annadurai/Whitepact"
 Repository = "https://github.com/Guruprasath-Annadurai/Whitepact"
 Issues     = "https://github.com/Guruprasath-Annadurai/Whitepact/issues"
 Changelog  = "https://github.com/Guruprasath-Annadurai/Whitepact/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.sdist]
+# Explicit allowlist: the source archive carries only what is needed to
+# build, test and read the package -- never other files in the repo.
+include = [
+    "/src",
+    "/tests",
+    "/LICENSE",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/SECURITY.md",
+    "/pyproject.toml",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/biasbuster", "src/privacylabel", "src/responsibleai", "src/whitepact"]

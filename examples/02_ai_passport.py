@@ -3,6 +3,8 @@ Example 02 — AI Passport Generator
 Run: python examples/02_ai_passport.py
 """
 
+from pathlib import Path
+
 from responsibleai.trust.passport import PassportGenerator
 from responsibleai.trust.score import TrustScoreEngine
 
@@ -41,12 +43,14 @@ print(f"  Verified    : {passport.verify()}")
 print(f"  Hash        : {passport.verification_hash[:32]}...")
 print("=" * 60)
 
-out_path = "examples/output/passport_sample.json"
+out_dir = Path(__file__).resolve().parent / "output"
+out_dir.mkdir(exist_ok=True)
+out_path = out_dir / "passport_sample.json"
 with open(out_path, "w") as f:
     f.write(passport.to_json(indent=2))
 print(f"\n  JSON written to: {out_path}")
 
-html_path = "examples/output/passport_sample.html"
+html_path = out_dir / "passport_sample.html"
 with open(html_path, "w") as f:
     f.write(passport.to_html())
 print(f"  HTML written to: {html_path}\n")
