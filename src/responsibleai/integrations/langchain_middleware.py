@@ -1,6 +1,6 @@
 """LangChain agent middleware that gates tool calls on the ResponsibleAI
 Trust Index — the reference "npm audit for AI agents" integration
-described in GAME_CHANGER_BUILD_PLAN.md Phase B.
+described in the integration design notes.
 
 Requires `langchain>=1.0` (the `wrap_tool_call` middleware hook this
 depends on doesn't exist before that). Not a core dependency of this
@@ -22,7 +22,7 @@ Usage:
 Why middleware and not a callback: LangChain's `on_tool_start` callback
 is observer-only and cannot block execution (confirmed against the
 installed `langchain-core` callbacks docs/source — see
-GAME_CHANGER_BUILD_PLAN.md's correction on this). `wrap_tool_call`
+the integration design notes correction on this). `wrap_tool_call`
 middleware, added in LangChain 1.0, is the actual interception point —
 it receives a `handler` callable and can choose not to call it.
 """

@@ -226,7 +226,7 @@
       "<table>" + dimRows + "</table>" +
       '<div class="hash-box">SHA-256: ' + esc(data.verification_hash) + "<br>Passport ID: " + esc(data.passport_id) + "<br>Generated: " + esc(data.generated_at) + "</div>" +
       '<div class="embed-section">' +
-      "<p><strong>Embed this badge</strong> — " + (data.certified ? "certified" : "free, self-assessed — upgrade to a certified badge via human review") + "</p>" +
+      "<p><strong>Embed this badge</strong> — " + (data.certified ? "certified" : "self-assessed — not independently reviewed") + "</p>" +
       '<p><img src="' + esc(badgeUrl) + '" alt="ResponsibleAI Trust Score" /></p>' +
       "<p>HTML:</p><textarea readonly rows=\"2\" onclick=\"this.select()\">" + esc(embedHtml) + "</textarea>" +
       "<p>Markdown:</p><textarea readonly rows=\"2\" onclick=\"this.select()\">" + esc(embedMd) + "</textarea>" +

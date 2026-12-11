@@ -1,13 +1,58 @@
 # WhitePact
 
-**An authorization layer for AI agents.** An agent can propose an action; WhitePact decides whether it may run, using explicit policy rather than another model call, and keeps a tamper-evident record of every decision.
+**The trust layer between AI and action.**
 
-Published on PyPI as [`rai-governance-platform`](https://pypi.org/project/rai-governance-platform/) (MIT licence, Python 3.11+). This repository holds the source of the published release, version 1.2.6, with one optional payments module removed; everything else matches the PyPI release.
+[![Tests](https://github.com/Guruprasath-Annadurai/Whitepact/actions/workflows/tests.yml/badge.svg)](https://github.com/Guruprasath-Annadurai/Whitepact/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/rai-governance-platform)](https://pypi.org/project/rai-governance-platform/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+WhitePact is an authorization layer for AI agents. An agent proposes a tool call; WhitePact decides whether it may run, using explicit policy rather than another model call, pauses risky actions for a human, and keeps a tamper-evident record of every decision.
+
+Published on PyPI as [`rai-governance-platform`](https://pypi.org/project/rai-governance-platform/) (MIT licence, Python 3.11+).
 
 ```bash
-pip install "rai-governance-platform==1.2.6"
-pip install "rai-governance-platform[mcp]==1.2.6"   # with the MCP server
+pip install rai-governance-platform
+pip install "rai-governance-platform[mcp]"   # with the MCP server
 ```
+
+## Quickstart
+
+```python
+from responsibleai.governance import (
+    ActionRequest, AgentContext, IdentityContext, WhitePactRuntimeGateway,
+)
+from responsibleai.governance.models import AuthorityContext
+
+identity = IdentityContext(identity_id="agent-1", kind="agent", org_id="acme")
+agent = AgentContext(identity=identity, agent_id="agent-1", framework="langgraph")
+
+# What this agent has been delegated to do, and which actions need a human.
+authority = AuthorityContext(
+    delegated_by="treasury-manager",
+    granted_action_types=frozenset({"invoice.read", "payment.execute"}),
+    require_approval_for=frozenset({"payment.execute"}),
+)
+
+gateway = WhitePactRuntimeGateway()
+for action_type, target, args in [
+    ("invoice.read", "invoice-4471", {}),
+    ("payment.execute", "vendor-778", {"amount_usd": 8_500.0}),
+    ("user.delete", "user-42", {}),
+]:
+    action = ActionRequest(agent=agent, action_type=action_type, target=target, arguments=args)
+    print(action_type, "->", gateway.evaluate(action=action, authority=authority).decision.value)
+```
+
+```text
+invoice.read -> ALLOW
+payment.execute -> REQUIRE_APPROVAL
+user.delete -> DENY
+```
+
+For the full flow, with delegation, human approval, redaction, workflow rules and a hash-chained evidence bundle that verifies offline, run [`examples/08_whitepact_enterprise_scenario.py`](examples/08_whitepact_enterprise_scenario.py) (needs `pip install "rai-governance-platform[dashboard]"`).
+
+To run the MCP server over stdio: `whitepact-mcp`.
 
 ---
 
@@ -69,14 +114,14 @@ The historical package and import names (`rai-governance-platform`, `responsible
 
 ```bash
 pip install -e ".[dev,dashboard,sso]" rich
-pytest
+pytest --no-cov
 ```
 
 ---
 
 ## Status
 
-The published package is versioned on PyPI. Passing tests and a published package are not a security certification; check the release notes for each version before relying on it.
+The published package is versioned on PyPI; see [CHANGELOG.md](CHANGELOG.md). Report security issues as described in [SECURITY.md](SECURITY.md). Passing tests and a published package are not a security certification; check the release notes for each version before relying on it.
 
 ## Licence and contact
 
