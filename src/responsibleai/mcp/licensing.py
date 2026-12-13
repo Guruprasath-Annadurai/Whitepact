@@ -1,14 +1,14 @@
-"""Tool tier gating for the ResponsibleAI MCP server — open-core monetization.
+"""Tool tier gating for the ResponsibleAI MCP server's hosted transports.
 
 Self-hosted stdio usage (no org context) is always unrestricted — this only
 gates the hosted HTTP/SSE MCP transport, where each request carries a Bearer
-token resolved to an OrgContext with a billing Plan.
+token resolved to an OrgContext with an access tier (Plan).
 
 Tiers
 -----
 FREE       — self-hosted default. Core governance primitives.
-PRO        — hosted subscription. Adds bias/drift/routing/streaming tooling.
-ENTERPRISE — hosted subscription. Adds compliance frameworks, executive
+PRO        — hosted tier. Adds bias/drift/routing/streaming tooling.
+ENTERPRISE — hosted tier. Adds compliance frameworks, executive
              reporting, AI Passport, and incident/SIEM tooling.
 """
 
@@ -108,7 +108,7 @@ def upgrade_message(tool_name: str, current_plan: Plan) -> str:
 
 
 def plan_catalog() -> dict[str, object]:
-    """Return the full tier → tools mapping, for display in plan pages / rai://billing/plans."""
+    """Return the full tier → tools mapping, for display by clients."""
     return {
         "FREE": {
             "price_usd_monthly": 0,

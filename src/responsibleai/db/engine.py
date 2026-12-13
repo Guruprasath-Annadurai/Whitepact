@@ -293,7 +293,7 @@ leaderboard_runs = Table(
     Column("privacy_pii_leak_rate", Float, nullable=False),
     Column("avg_hallucination_risk", Float, nullable=False),
     Column("sample_size", Integer, nullable=False),
-    Column("findings", Text, nullable=False),  # JSON list — the paid diagnostic
+    Column("findings", Text, nullable=False),  # JSON list — the PRO-tier diagnostic
     Index("idx_lbr_model_provider", "model", "provider"),
     Index("idx_lbr_created", "created_at"),
 )

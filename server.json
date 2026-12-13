@@ -4,13 +4,13 @@
   "title": "WhitePact",
   "description": "AI governance tools for MCP: policy checks, trust scoring, guardrails and audit evidence.",
   "websiteUrl": "https://github.com/Guruprasath-Annadurai/Whitepact",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "rai-governance-platform",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {

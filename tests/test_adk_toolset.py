@@ -1,5 +1,5 @@
 """Tests for the Google ADK McpToolset factories — the "free integration"
-from GAME_CHANGER_BUILD_PLAN.md Phase B. Verifies the factories build a
+from the integration design notes. Verifies the factories build a
 real, correctly-configured McpToolset against the actual installed
 google-adk package (the `adk` extra / dev dependency) rather than a
 hand-rolled stand-in for its constructor."""

@@ -2,9 +2,9 @@
 
 The slowapi/`limits`-backed limiter wired in `app.py` protects every route
 with a flat ceiling (`RAI_RATE_LIMIT_DEFAULT`) regardless of who's calling —
-an ENTERPRISE customer and an unauthenticated request share the same bucket
+an ENTERPRISE-tier org and an unauthenticated request share the same bucket
 shape. This module adds a second, independent layer: a per-org requests-per-
-minute budget that scales with the org's billing Plan, enforced once inside
+minute budget that scales with the org's access tier (Plan), enforced once inside
 `get_org_context` so every authenticated route gets it automatically without
 touching each of the ~40 route decorators individually.
 

@@ -94,7 +94,7 @@ class OrgRepository:
         stripe_subscription_id: str | None = None,
         plan_renews_at: str | None = None,
     ) -> bool:
-        """Update an org's billing plan — called from Stripe webhook handlers."""
+        """Update an org's access tier (Plan) and optional external account references."""
         values: dict[str, object] = {"plan": plan.value}
         if stripe_customer_id is not None:
             values["stripe_customer_id"] = stripe_customer_id

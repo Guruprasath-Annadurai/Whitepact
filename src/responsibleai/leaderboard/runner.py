@@ -144,7 +144,7 @@ class LeaderboardRunner:
             authenticity=0.5,
         )
 
-        # 6. Build the diagnostic findings (paid deep-dive content).
+        # 6. Build the diagnostic findings (PRO-tier content).
         findings: list[DiagnosticFinding] = []
         for r in tqa_result.sample_results:
             if not r.correct:

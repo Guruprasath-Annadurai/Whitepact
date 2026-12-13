@@ -1147,7 +1147,7 @@ async def _handle_trust_score(args: dict[str, Any]) -> dict[str, Any]:
     # Additive aliases -- `trust_score`/`risk` are the real, tested contract
     # (see tests/test_mcp_server.py), never renamed or removed. `score`/
     # `risk_tier` are added alongside them because that's the exact
-    # terminology compliance/OPENAI_PLUGIN_SUBMISSION_PREP.md's test case
+    # terminology an earlier client-compatibility review test case
     # documented as the expected result shape -- a caller (human, reviewer,
     # or ChatGPT itself) reading either name gets the same value.
     result["score"] = result["trust_score"]
@@ -1240,7 +1240,7 @@ async def _handle_hallucination(args: dict[str, Any]) -> dict[str, Any]:
         payload["risk_level"] = "critical"
     payload["source_contradiction_detected"] = contradicts_source
     # Additive alias: `hallucination_detected` is the exact field name
-    # compliance/OPENAI_PLUGIN_SUBMISSION_PREP.md's test case documented
+    # an earlier client-compatibility review test case documented
     # as the expected result shape -- true whenever the risk classifies
     # as high/critical or an explicit source contradiction was found.
     payload["hallucination_detected"] = contradicts_source or payload["risk_level"] in (
@@ -2296,7 +2296,7 @@ async def _real_org_status_fields(caller_org_name: str) -> dict[str, Any]:
     """When called on the hosted MCP transport with an authenticated
     org context, returns the real org_id/plan/usage-quota data the
     original OpenAI submission's test case documented -- closing the
-    gap flagged in compliance/OPENAI_PLUGIN_SUBMISSION_PREP.md's
+    gap flagged in an earlier client-compatibility review
     corrected TC-P5 write-up. `{}` (no real fields merged in) on the
     self-hosted stdio transport, where there is genuinely no org
     context to look up -- that's not a bug, it's the structurally
