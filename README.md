@@ -1,6 +1,12 @@
-# WhitePact
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/whitepact-logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/whitepact-logo-light.png">
+    <img alt="WhitePact" src="https://raw.githubusercontent.com/Guruprasath-Annadurai/Whitepact/main/docs/assets/whitepact-logo-light.png" width="480">
+  </picture>
+</p>
 
-**The trust layer between AI and action.**
+<p align="center"><strong>The trust layer between AI and action.</strong></p>
 
 [![Tests](https://github.com/Guruprasath-Annadurai/Whitepact/actions/workflows/tests.yml/badge.svg)](https://github.com/Guruprasath-Annadurai/Whitepact/actions/workflows/tests.yml)
 [![PyPI](https://img.shields.io/pypi/v/rai-governance-platform)](https://pypi.org/project/rai-governance-platform/)
