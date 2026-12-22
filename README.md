@@ -2,7 +2,7 @@
 
 **An authorization layer for AI agents.** An agent can propose an action; WhitePact decides whether it may run, using explicit policy rather than another model call, and keeps a tamper-evident record of every decision.
 
-Published on PyPI as [`rai-governance-platform`](https://pypi.org/project/rai-governance-platform/) (MIT licence, Python 3.11+). This repository holds the source of the published release, version 1.2.6, with one optional payments module removed; everything else matches the PyPI release.
+Published on PyPI as [`rai-governance-platform`](https://pypi.org/project/rai-governance-platform/) (Apache License 2.0 for releases after 1.2.6; Python 3.11+). This repository holds the source of the published release, version 1.2.6, with one optional payments module removed; everything else matches the PyPI release.
 
 ```bash
 pip install "rai-governance-platform==1.2.6"
@@ -80,4 +80,4 @@ The published package is versioned on PyPI. Passing tests and a published packag
 
 ## Licence and contact
 
-MIT licence, see [LICENSE](LICENSE). Built by **Guruprasath Annadurai** · [github.com/Guruprasath-Annadurai](https://github.com/Guruprasath-Annadurai)
+Apache License 2.0, see [LICENSE](LICENSE). Releases up to and including 1.2.6 were published under the MIT licence. Built by **Guruprasath Annadurai** · [github.com/Guruprasath-Annadurai](https://github.com/Guruprasath-Annadurai)
