@@ -159,7 +159,6 @@ responsibleai     = "biasbuster.cli:main"
 responsibleai-mcp = "responsibleai.mcp.server:main"
 responsibleai-mcp-http = "responsibleai.mcp.server:main_http"
 # Preferred names — identical entry-point functions, new invocation name only.
-whitepact          = "biasbuster.cli:main"
 whitepact-mcp       = "responsibleai.mcp.server:main"
 whitepact-mcp-http  = "responsibleai.mcp.server:main_http"
 

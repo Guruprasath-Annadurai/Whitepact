@@ -11,6 +11,7 @@ All notable changes to WhitePact (`rai-governance-platform` on PyPI).
 - Contact email updated across the package, SDKs and dashboard.
 - Code comments and dashboard copy tidied; links to documents that are not part of this repository removed.
 - GitHub Actions workflow that runs the test suite on Python 3.11 and 3.12.
+- The `whitepact` command is no longer installed by this package; it now belongs to the `whitepact` package, the open source edition. Use `responsibleai` (or `biasbuster`), which runs the same program. `whitepact-mcp` and `whitepact-mcp-http` are unchanged.
 
 ## 1.2.6
 

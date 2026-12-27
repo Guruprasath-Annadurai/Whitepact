@@ -183,7 +183,10 @@ class TestCliEntryPoints:
         scripts = pyproject["project"]["scripts"]
         assert scripts["responsibleai-mcp"] == scripts["whitepact-mcp"]
         assert scripts["responsibleai-mcp-http"] == scripts["whitepact-mcp-http"]
-        assert scripts["responsibleai"] == scripts["whitepact"]
+        # The `whitepact` command belongs to the whitepact package (the open source edition),
+        # so this package no longer installs it. `responsibleai` runs the same program.
+        assert "whitepact" not in scripts
+        assert scripts["responsibleai"] == scripts["biasbuster"]
 
     def test_no_legacy_script_was_removed(self) -> None:
         import tomllib
