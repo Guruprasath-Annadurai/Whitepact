@@ -6,7 +6,7 @@ All notable changes to WhitePact (`rai-governance-platform` on PyPI).
 
 - README: quickstart showing ALLOW, REQUIRE_APPROVAL and DENY, plus badges.
 - New `examples/00_quickstart.py`; `examples/02_ai_passport.py` now writes its output next to the script, so it runs from any folder.
-- The source distribution now uses an explicit file allowlist (`src`, `tests`, licence, README, changelog, security policy and `pyproject.toml`).
+- The source distribution now uses an explicit file allowlist (`src`, `tests`, database migrations, the Python SDK, the release check, licence, README, changelog, security policy and `pyproject.toml`), and `scripts/verify_dist.py` rejects any package that carries other files.
 - Package summary rewritten around the authorization layer.
 - Contact email updated across the package, SDKs and dashboard.
 - Code comments and dashboard copy tidied; links to documents that are not part of this repository removed.
