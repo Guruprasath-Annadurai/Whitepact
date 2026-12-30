@@ -173,3 +173,45 @@ class TestAuditLogIsolation:
         assert r.status_code == 200
         entries = r.json()["entries"]
         assert not any(e["org_id"] == org_b for e in entries)
+
+
+async def _an_owner_key(client: AsyncClient, slug: str) -> tuple[str, str]:
+    org = await client.post("/api/orgs", json={"name": slug, "slug": slug}, headers=BOOTSTRAP_AUTH)
+    org_id = org.json()["id"]
+    key = await client.post(
+        f"/api/orgs/{org_id}/keys", json={"name": "owner", "role": "OWNER"}, headers=BOOTSTRAP_AUTH
+    )
+    return org_id, key.json()["key"]
+
+
+async def test_an_owner_cannot_name_another_organization_in_an_address(client: AsyncClient):
+    mine, my_key = await _an_owner_key(client, "org-mine")
+    other, _ = await _an_owner_key(client, "org-other")
+    headers = {"Authorization": f"Bearer {my_key}"}
+
+    listed = (await client.get("/api/orgs", headers=headers)).json()
+    assert [org["id"] for org in listed["orgs"]] == [mine]
+    assert listed["count"] == 1
+
+    routes = [
+        (method, route.path)
+        for route in app.routes
+        if "{org_id}" in getattr(route, "path", "")
+        for method in route.methods
+    ]
+    assert len(routes) >= 15
+    for method, path in routes:
+        limiter.reset()
+        address = path.replace("{org_id}", other).replace("{key_id}", "any")
+        body = {"name": "x", "role": "OWNER", "sso_required": False, "mfa_required": False}
+        answer = await client.request(method, address, json=body, headers=headers)
+        assert answer.status_code in (404, 422), f"{method} {path}: {answer.status_code}"
+
+    seen = await client.get(f"/api/orgs/{other}", headers=BOOTSTRAP_AUTH)
+    assert seen.status_code == 200 and not seen.json()["mfa_required"]
+    keys = await client.get(f"/api/orgs/{other}/keys", headers=BOOTSTRAP_AUTH)
+    assert [key["name"] for key in keys.json()["keys"]] == ["owner"]
+    own = await client.post(
+        f"/api/orgs/{mine}/keys", json={"name": "second", "role": "VIEWER"}, headers=headers
+    )
+    assert own.status_code == 201

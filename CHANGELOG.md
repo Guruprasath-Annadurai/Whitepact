@@ -2,7 +2,15 @@
 
 All notable changes to WhitePact (`rai-governance-platform` on PyPI).
 
-## 1.2.7 (unreleased)
+## 1.2.8 (unreleased)
+
+**Security correction. Upgrade every server that holds more than one organization and requires sign-in.**
+
+- In 0.8.0 to 1.2.6, an ADMIN or OWNER key of one organization could list all organizations. An OWNER key could also create and revoke keys of another organization, change its sign-in rules and delete it. A key now reaches only its own organization; an address that names another one answers 404. The operator's own key is unchanged.
+- After the upgrade, look through the keys of each organization and revoke those nobody recognises.
+
+1.2.7 was prepared but not published. Its changes are part of this version:
+
 
 - README: quickstart showing ALLOW, REQUIRE_APPROVAL and DENY, plus badges.
 - New `examples/00_quickstart.py`; `examples/02_ai_passport.py` now writes its output next to the script, so it runs from any folder.

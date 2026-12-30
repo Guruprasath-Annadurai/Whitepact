@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rai-governance-platform"
-version = "1.2.7"
+version = "1.2.8"
 description = "WhitePact: an authorization layer for AI agents. Deterministic policy decisions on every tool call, human approval gates, and hash-chained evidence, with an MCP server and LangGraph, LangChain and Google ADK integrations."
 readme = "README.md"
 license = { file = "LICENSE" }

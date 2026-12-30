@@ -767,7 +767,12 @@ async def get_org_context(request: Request) -> OrgContext:
 def require_role(min_role: Role):
     """FastAPI dependency factory — enforces minimum role level."""
 
-    async def _dep(ctx: OrgContext = Depends(get_org_context)) -> OrgContext:
+    async def _dep(request: Request, ctx: OrgContext = Depends(get_org_context)) -> OrgContext:
+        # A key belongs to one organization. An address that names another one does not exist
+        # for it, whatever its role. Only the operator of the installation reaches them all.
+        named = request.path_params.get("org_id")
+        if named is not None and not ctx.is_legacy and named != ctx.org_id:
+            raise HTTPException(404, "Organization not found")
         if not has_permission(ctx.role, min_role):
             raise HTTPException(
                 403,
@@ -1490,7 +1495,11 @@ async def list_orgs(
     request: Request,
     _auth: OrgContext = Depends(require_role(Role.ADMIN)),
 ) -> dict[str, Any]:
-    orgs = await _ready(_org_repo).list_orgs()
+    if _auth.is_legacy:
+        orgs = await _ready(_org_repo).list_orgs()
+    else:
+        own = await _ready(_org_repo).get_org(_auth.org_id) if _auth.org_id else None
+        orgs = [own] if own else []
     return {"orgs": [o.to_dict() for o in orgs], "count": len(orgs)}
 
 
