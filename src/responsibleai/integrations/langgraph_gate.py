@@ -1,12 +1,12 @@
 """LangGraph trust-gate node — the "actually stops a bad call" reference
-integration from GAME_CHANGER_BUILD_PLAN.md Phase B.
+integration from the integration design notes.
 
 Unlike the LangChain middleware (which can only allow or hard-block a
 tool call), LangGraph's `interrupt()` lets a below-threshold call pause
 for a human decision instead of being silently rejected — approve,
 reject, or (by resuming with a different value) something in between.
 That's the "gate, not just a check" positioning from
-GAME_CHANGER_STRATEGY.md Section 3.
+the design notes.
 
 Requires `langgraph>=1.0` (for `interrupt()`/checkpointer semantics).
 Not a core dependency — install via the `langgraph` extra:

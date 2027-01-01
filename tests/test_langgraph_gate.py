@@ -1,5 +1,5 @@
 """Tests for make_trust_gate_node — the LangGraph interrupt()-based gate
-described in GAME_CHANGER_BUILD_PLAN.md Phase B. Runs against a real
+described in the integration design notes. Runs against a real
 compiled LangGraph graph with a real checkpointer, not a mocked
 interrupt() — the whole point of this adapter is the pause/resume
 mechanics, which a mock would hide."""

@@ -856,7 +856,7 @@ class TestTrustIndexAssessAndVerify:
 
 class TestTrustIndexRegistry:
     """GET /api/trust-index/registry — the public Trust Registry data
-    source (GAME_CHANGER_BUILD_PLAN.md Phase A), unlike /certified this
+    source (the integration design notes), unlike /certified this
     includes self-reported entries too."""
 
     async def test_empty_by_default(self, client):
@@ -900,7 +900,7 @@ class TestTrustIndexRegistry:
 
 
 class TestPublicPagesLoad:
-    """New Phase A public pages actually render (GAME_CHANGER_BUILD_PLAN.md
+    """New Phase A public pages actually render (the integration design notes
     Phase A) — a smoke check that the routes are wired to real files, not
     a claim about the client-side JS, which the browser executes."""
 

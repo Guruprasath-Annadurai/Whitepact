@@ -1,4 +1,4 @@
-"""Add billing plan and Stripe fields to organizations for tiered MCP monetization.
+"""Add an access-tier plan column and external account reference fields to organizations.
 
 Revision ID: 0003
 Revises: 0002

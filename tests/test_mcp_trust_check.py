@@ -1,5 +1,5 @@
 """Tests for the rai_check_trust MCP tool — the agent-native primitive
-described in GAME_CHANGER_BUILD_PLAN.md Phase B. Unlike every other rai_*
+described in the integration design notes. Unlike every other rai_*
 tool, dispatch here makes an HTTP call (the MCP server is stateless and
 has no direct DB access — see responsibleai/mcp/tools.py's module
 docstring precedent in _handle_incident_log), so these tests mock that

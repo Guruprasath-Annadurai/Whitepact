@@ -18,9 +18,9 @@ Three transports:
          }
        }
 
-2. **Streamable HTTP** (hosted, billed) — the modern MCP HTTP transport
+2. **Streamable HTTP** (hosted) — the modern MCP HTTP transport
    (spec 2025-03-26+): a single `/mcp` endpoint, Bearer-token authenticated,
-   tools gated by the calling org's billing Plan (FREE/PRO/ENTERPRISE — see
+   tools gated by the calling org's access tier (FREE/PRO/ENTERPRISE — see
    mcp/licensing.py). This is the **preferred** hosted transport — point new
    clients here. Run with: `responsibleai-mcp-http` (reads RAI_MCP_HTTP_*
    env vars).
@@ -139,7 +139,7 @@ def _log_invocation_name(process_kind: str) -> None:
 
 # Set by the HTTP transport's auth middleware per-connection. None on stdio
 # (self-hosted) — absence of a context means unrestricted access, matching
-# the open-core design: self-hosted stdio is always free and full-featured.
+# the design: self-hosted stdio is always full-featured.
 _current_org: ContextVar[OrgContext | None] = ContextVar("_current_org", default=None)
 _current_usage_repo: ContextVar[McpUsageRepository | None] = ContextVar(
     "_current_usage_repo", default=None
@@ -317,7 +317,7 @@ class _AuthFailureLimiter:
     `/mcp` and `/sse` before it reaches `OrgRepository.authenticate`'s
     database round trip. Deliberately separate from `PlanRateLimiter`
     (dashboard/plan_rate_limiter.py): that one meters *successful*,
-    authenticated tool calls against a billing plan; this one guards the
+    authenticated tool calls against an access tier; this one guards the
     auth boundary itself and has no concept of an org or plan yet.
 
     In-memory, so this is per-replica, not cluster-wide — same documented
@@ -764,7 +764,7 @@ def _build_http_app() -> Any:
 
     async def openai_apps_challenge(request: Request) -> PlainTextResponse:
         """Plaintext token for OpenAI's plugin-submission domain-ownership
-        check (see compliance/OPENAI_PLUGIN_SUBMISSION_PREP.md). Per their
+        check (see an earlier client-compatibility review). Per their
         spec this endpoint must return *only* the raw token -- no JSON
         wrapper -- so PlainTextResponse, not JSONResponse. 404s when no
         token is configured rather than serving an empty/stale body."""

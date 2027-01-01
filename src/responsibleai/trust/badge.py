@@ -1,12 +1,12 @@
 """Embeddable SVG trust badges for a Trust Passport.
 
-The free/paid split this supports (see `STRATEGY_ROADMAP.md` Part 0, Item 3):
+The two badge states this supports:
 - Anyone can self-assess for free (`POST /api/trust-index/assess`) and embed
   the resulting badge immediately — it renders "Self-Assessed", never
   "Certified", so the badge itself is honest about which claim it's making.
 - Only a human-reviewed certification (`POST /api/trust-index/certify/{id}`,
   super-admin only, no automated path) flips the badge to "Certified by
-  ResponsibleAI" — that's the paid-verification product; the badge mechanism
+  ResponsibleAI"; the badge mechanism
   here is the same for both, only the underlying `certified` flag differs.
 
 Shields.io-style two-segment badge, generated as plain SVG text — no

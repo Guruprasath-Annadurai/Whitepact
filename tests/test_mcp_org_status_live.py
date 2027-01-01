@@ -1,5 +1,5 @@
 """Tests for `rai_org_status`'s live-org wiring (real follow-up to the
-finding in compliance/OPENAI_PLUGIN_SUBMISSION_PREP.md's TC-P5 write-up
+finding in an earlier client-compatibility review TC-P5 write-up
 and tests/openai_review/review_contract.py): on the hosted MCP
 transport with an authenticated caller, the tool now returns the real
 org_id/plan/usage-quota state, not just a caller-supplied rollup.

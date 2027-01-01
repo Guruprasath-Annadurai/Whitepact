@@ -1,5 +1,5 @@
 """Google ADK MCPToolset wiring for the ResponsibleAI MCP server — the
-"free integration" from GAME_CHANGER_BUILD_PLAN.md Phase B.
+"free integration" from the integration design notes.
 
 ADK's `McpToolset` auto-discovers tools from any MCP server via
 `list_tools` and wraps them as native ADK `BaseTool`s, so pointing it at

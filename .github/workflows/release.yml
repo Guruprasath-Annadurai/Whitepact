@@ -1,0 +1,71 @@
+# Builds one version, refuses any other bytes than the recorded ones, waits for the reviewer of the
+# "pypi" environment, then publishes with PyPI trusted publishing. No stored token.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Which package
+        type: choice
+        options: [rai-governance-platform]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PACKAGE: ${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The released commit itself; this file lies in a later one
+          ref: f3079cf90ba756a31451894abb465b3b13f0b699
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+          enable-cache: false
+      - name: Build and compare with the recorded hashes
+        run: |
+          folder=.
+          export SOURCE_DATE_EPOCH=1798551326
+          case "$PACKAGE" in
+            rai-governance-platform) export SOURCE_DATE_EPOCH=1798646037; want="a0149c76ec4c4baa4fe3d2ad8fb729ab7225d922a548144b69a32ac32260bb46  rai_governance_platform-1.2.8-py3-none-any.whl
+          9f26e141410aae7ca8194ed6e8b057f42b19234f6f8a2f4c063b810183b7d968  rai_governance_platform-1.2.8.tar.gz";;
+            *) exit 1;;
+          esac
+          uv build --out-dir "$PWD/dist" "$folder"
+          rm -f dist/.gitignore
+          cd dist
+          test "$(ls | wc -l)" = 2
+          echo "$want" | sed 's/^ *//' | sha256sum -c --strict
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write # PyPI trusted publishing, nothing else
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          attestations: true
