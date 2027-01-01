@@ -3,6 +3,8 @@ AI Incident Database (compliance-adjacent: the "CVE database for AI failures")."
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 import pytest
 
 from responsibleai.db.engine import create_engine
@@ -71,8 +73,9 @@ class TestModerationApprove:
         r2 = await _submit(repo, title="second")
         a1 = await repo.approve(r1["id"], reviewed_by="admin")
         a2 = await repo.approve(r2["id"], reviewed_by="admin")
-        assert a1["public_id"] == "RAI-2026-0001"
-        assert a2["public_id"] == "RAI-2026-0002"
+        year = datetime.now(UTC).year
+        assert a1["public_id"] == f"RAI-{year}-0001"
+        assert a2["public_id"] == f"RAI-{year}-0002"
 
     async def test_approve_sets_published_status_and_timestamp(self, repo):
         r = await _submit(repo)
